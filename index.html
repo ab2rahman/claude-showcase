@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Masterclass - Learn AI-Assisted Coding</title>
+  <meta name="description" content="Master Claude Code with practical tutorials, examples, and guides. Learn persona system, commands, skills, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">Claude<span>Code</span></a>
+      <nav class="header-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="resources.html">Resources</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          Master <span class="gradient">Claude Code</span><br>
+          AI-Assisted Development
+        </h1>
+        <p class="hero-subtitle">
+          Learn to build faster with Claude Code. Practical tutorials, real-world examples,
+          and everything you need to accelerate your development workflow.
+        </p>
+        <div class="hero-actions">
+          <a href="tutorials.html" class="btn btn-primary">Start Learning</a>
+          <a href="playground.html" class="btn btn-secondary">Try Playground</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Why Claude Code?</h2>
+          <p class="section-subtitle">
+            Supercharge your development with AI that understands code, context, and your workflow.
+          </p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Persona System</h3>
+            <p class="card-description">Switch between different AI personalities for any task — from technical architecture to friendly explanations.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Custom Commands</h3>
+            <p class="card-description">Create slash commands for repetitive tasks. Deploy, test, document — all with simple commands.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Skills & Agents</h3>
+            <p class="card-description">Build specialized AI agents for complex workflows. Let Claude handle the heavy lifting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Preview Section -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">See It In Action</h2>
+          <p class="section-subtitle">
+            Simple commands, powerful results. This is how Claude Code transforms your workflow.
+          </p>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" onclick="copyCode(this)">Copy</button>
+          </div>
+          <div class="code-content">
+            <code># Switch to technical persona for architecture
+/persona:grenius
+
+# Create a new React component with hooks
+/create component UserCard with props: name, email, avatar
+
+# Run tests and fix any issues
+/test --fix
+
+# Deploy to production
+/deploy --env=production</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Ready to Code Smarter?</h2>
+          <p class="section-subtitle">
+            Join thousands of developers building faster with Claude Code.
+          </p>
+        </div>
+        <div style="text-align: center;">
+          <a href="tutorials.html" class="btn btn-primary" style="font-size: var(--text-lg); padding: var(--space-md) var(--space-xl);">
+            Start Your Journey
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="tutorials.html">Tutorials</a>
+          <a href="resources.html">Resources</a>
+          <a href="playground.html">Playground</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 Claude Code Masterclass. Built with Claude Code.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyCode(button) {
+      const code = button.parentElement.nextElementSibling.textContent;
+      navigator.clipboard.writeText(code);
+      button.textContent = 'Copied!';
+      setTimeout(() => button.textContent = 'Copy', 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground - Claude Code Masterclass</title>
+  <meta name="description" content="Interactive playground to try Claude Code features and examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Playground specific styles */
+    .playground-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      height: calc(100vh - var(--header-height) - var(--space-4xl));
+      min-height: 500px;
+    }
+
+    @media (max-width: 768px) {
+      .playground-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-bg-tertiary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-bg-tertiary);
+      border-bottom: 1px solid var(--color-bg-elevated);
+    }
+
+    .panel-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .panel-content {
+      flex: 1;
+      overflow: auto;
+      padding: var(--space-lg);
+    }
+
+    /* Editor */
+    .editor-textarea {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-text-primary);
+      resize: none;
+    }
+
+    /* Preview */
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border: none;
+      background: white;
+    }
+
+    /* Example Selector */
+    .example-selector {
+      margin-bottom: var(--space-lg);
+    }
+
+    .example-selector label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .example-select {
+      width: 100%;
+      max-width: 300px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-bg-tertiary);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .run-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-accent-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .run-btn:hover {
+      background: var(--color-accent-secondary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .examples {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+
+    .example-btn {
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-bg-elevated);
+      border-radius: var(--radius-full);
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .example-btn:hover,
+    .example-btn.active {
+      background: var(--color-accent-primary);
+      border-color: var(--color-accent-primary);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">Claude<span>Code</span></a>
+      <nav class="header-nav">
+        <a href="index.html">Home</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="resources.html">Resources</a>
+        <a href="playground.html" class="active">Playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="section-title">Interactive Playground</h1>
+          <p class="section-subtitle">
+            Try Claude Code features right here. Edit code, see results instantly.
+          </p>
+        </div>
+
+        <!-- Examples -->
+        <div class="examples">
+          <button class="example-btn active" data-example="greeting">Simple Greeting</button>
+          <button class="example-btn" data-example="card">Card Component</button>
+          <button class="example-btn" data-example="form">Contact Form</button>
+          <button class="example-btn" data-example="animation">CSS Animation</button>
+        </div>
+
+        <!-- Playground -->
+        <div class="playground-container">
+          <!-- Editor Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">HTML + CSS</span>
+              <button class="run-btn" onclick="runCode()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                Run
+              </button>
+            </div>
+            <div class="panel-content">
+              <textarea id="editor" class="editor-textarea" spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <!-- Preview Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Preview</span>
+              <button class="btn btn-ghost" style="padding: var(--space-xs) var(--space-sm); font-size: var(--text-xs);" onclick="openPreview()">
+                Open in new tab
+              </button>
+            </div>
+            <div class="panel-content" style="padding: 0;">
+              <iframe id="preview" class="preview-frame"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="tutorials.html">Tutorials</a>
+          <a href="resources.html">Resources</a>
+          <a href="playground.html">Playground</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 Claude Code Masterclass. Built with Claude Code.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Example code snippets
+    const examples = {
+      greeting: `<!-- Simple Greeting Card -->
+<style>
+  .greeting-card {
+    font-family: system-ui, sans-serif;
+    padding: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 1rem;
+    color: white;
+  }
+  .greeting-card h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+  }
+</style>
+
+<div class="greeting-card">
+  <h1>Hello, Claude Code!</h1>
+  <p>Welcome to the playground</p>
+</div>`,
+
+      card: `<!-- Feature Card Component -->
+<style>
+  .card-container {
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    padding: 1rem;
+  }
+  .feature-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+  }
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    background: #7c3aed;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .feature-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: #1a1a2e;
+  }
+  .feature-card p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="card-container">
+  <div class="feature-card">
+    <div class="feature-icon">⚡</div>
+    <h3>Lightning Fast</h3>
+    <p>Build faster with AI assistance</p>
+  </div>
+</div>`,
+
+      form: `<!-- Contact Form -->
+<style>
+  .contact-form {
+    font-family: system-ui, sans-serif;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+  }
+  .form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+  }
+  .form-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .form-btn:hover {
+    background: #6d28d9;
+  }
+</style>
+
+<form class="contact-form">
+  <div class="form-group">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-input" placeholder="Your name">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-input" placeholder="your@email.com">
+  </div>
+  <button type="submit" class="form-btn">Send Message</button>
+</form>`,
+
+      animation: `<!-- CSS Animation -->
+<style>
+  .animation-demo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    gap: 1rem;
+  }
+  .bounce-box {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    border-radius: 12px;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  .spin-box {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    border-radius: 12px;
+    animation: spin 2s linear infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<div class="animation-demo">
+  <div class="bounce-box"></div>
+  <div class="spin-box"></div>
+</div>`
+    };
+
+    // Load example
+    function loadExample(name) {
+      document.getElementById('editor').value = examples[name];
+      runCode();
+    }
+
+    // Run code in preview
+    function runCode() {
+      const code = document.getElementById('editor').value;
+      const preview = document.getElementById('preview');
+      const previewDoc = preview.contentDocument || preview.contentWindow.document;
+      previewDoc.open();
+      previewDoc.write(code);
+      previewDoc.close();
+    }
+
+    // Open preview in new tab
+    function openPreview() {
+      const code = document.getElementById('editor').value;
+      const win = window.open('', '_blank');
+      win.document.write(code);
+      win.document.close();
+    }
+
+    // Example buttons
+    document.querySelectorAll('.example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.example-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadExample(btn.dataset.example);
+      });
+    });
+
+    // Load initial example
+    loadExample('greeting');
+
+    // Run on input
+    document.getElementById('editor').addEventListener('input', runCode);
+  </script>
+</body>
+</html>

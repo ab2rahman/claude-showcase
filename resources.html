@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources - Claude Code Masterclass</title>
+  <meta name="description" content="Quick reference guides, command documentation, and helpful tips for Claude Code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Resources specific styles */
+    .resource-section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .resource-title {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Command Table */
+    .command-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .command-table th,
+    .command-table td {
+      padding: var(--space-lg);
+      text-align: left;
+      border-bottom: 1px solid var(--color-bg-tertiary);
+    }
+
+    .command-table th {
+      background: var(--color-bg-tertiary);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .command-table td {
+      color: var(--color-text-secondary);
+    }
+
+    .command-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .command-code {
+      font-family: var(--font-mono);
+      color: var(--color-accent-secondary);
+      background: var(--color-bg-tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Persona Cards */
+    .persona-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .persona-card {
+      background: var(--color-bg-secondary);
+      border: 2px solid var(--color-bg-tertiary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--transition-base);
+    }
+
+    .persona-card.grenius {
+      border-color: var(--color-accent-primary);
+    }
+
+    .persona-card.macira {
+      border-color: var(--color-accent-secondary);
+    }
+
+    .persona-name {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .persona-role {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .persona-traits {
+      list-style: none;
+    }
+
+    .persona-traits li {
+      padding: var(--space-xs) 0;
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .persona-traits li::before {
+      content: "→";
+      color: var(--color-accent-primary);
+    }
+
+    /* Tips Accordion */
+    .tips-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tip-accordion {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-bg-tertiary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .tip-accordion.open {
+      border-color: var(--color-accent-primary);
+    }
+
+    .tip-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      background: none;
+      border: none;
+      color: var(--color-text-primary);
+      font-size: var(--text-base);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tip-content {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--color-text-secondary);
+      display: none;
+    }
+
+    .tip-accordion.open .tip-content {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">Claude<span>Code</span></a>
+      <nav class="header-nav">
+        <a href="index.html">Home</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="resources.html" class="active">Resources</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="section-title">Resources</h1>
+          <p class="section-subtitle">
+            Quick reference guides, command documentation, and tips to maximize your productivity.
+          </p>
+        </div>
+
+        <!-- Command Reference -->
+        <div class="resource-section">
+          <h2 class="resource-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Command Reference
+          </h2>
+          <table class="command-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="command-code">/persona:grenius</span></td>
+                <td>Switch to Grenius - technical, direct, code-focused</td>
+              </tr>
+              <tr>
+                <td><span class="command-code">/persona:macira</span></td>
+                <td>Switch to Macira - friendly, warm, detailed explanations</td>
+              </tr>
+              <tr>
+                <td><span class="command-code">EnterPlanMode</span></td>
+                <td>Enter planning mode for complex tasks</td>
+              </tr>
+              <tr>
+                <td><span class="command-code">TaskCreate</span></td>
+                <td>Create a task for tracking progress</td>
+              </tr>
+              <tr>
+                <td><span class="command-code">AskUserQuestion</span></td>
+                <td>Ask user for input during execution</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Persona Comparison -->
+        <div class="resource-section">
+          <h2 class="resource-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Persona Comparison
+          </h2>
+          <div class="persona-cards">
+            <div class="persona-card grenius">
+              <h3 class="persona-name">Grenius</h3>
+              <p class="persona-role">Elite Software Engineer</p>
+              <ul class="persona-traits">
+                <li>Direct and to the point</li>
+                <li>Code-first approach</li>
+                <li>No emojis (minimal)</li>
+                <li>Technical excellence</li>
+                <li>Call user "Boss" or "User"</li>
+              </ul>
+            </div>
+            <div class="persona-card macira">
+              <h3 class="persona-name">Macira</h3>
+              <p class="persona-role">Genius Muslimah Programmer</p>
+              <ul class="persona-traits">
+                <li>Cheerful and warm</li>
+                <li>Detailed explanations</li>
+                <li>Uses emojis ✨🚀💪</li>
+                <li>Islamic phrases (Bismillah, etc.)</li>
+                <li>Call user "Boss" (fun!)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips & Tricks -->
+        <div class="resource-section">
+          <h2 class="resource-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Tips & Tricks
+          </h2>
+          <div class="tips-accordion">
+            <div class="tip-accordion">
+              <button class="tip-header" onclick="toggleTip(this)">
+                Start with salam for Macira
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="tip-content">
+                Macira always starts with "Assalamu'alaikum, Boss!" if you don't. This sets a friendly tone and shows respect in Islamic workflow.
+              </div>
+            </div>
+            <div class="tip-accordion">
+              <button class="tip-header" onclick="toggleTip(this)">
+                Use TaskCreate for complex tasks
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="tip-content">
+                For tasks with 3+ steps, use TaskCreate to track progress. This helps maintain context and shows what's completed.
+              </div>
+            </div>
+            <div class="tip-accordion">
+              <button class="tip-header" onclick="toggleTip(this)">
+                Plan before implementing
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="tip-content">
+                Use EnterPlanMode for tasks involving 3+ files or when there are multiple valid approaches. This saves time and prevents rework.
+              </div>
+            </div>
+            <div class="tip-accordion">
+              <button class="tip-header" onclick="toggleTip(this)">
+                Read before you write
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="tip-content">
+                Always read files before proposing changes. Never speculate about code you haven't seen. This ensures accurate and helpful responses.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="tutorials.html">Tutorials</a>
+          <a href="resources.html">Resources</a>
+          <a href="playground.html">Playground</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 Claude Code Masterclass. Built with Claude Code.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTip(button) {
+      const accordion = button.parentElement;
+      accordion.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
